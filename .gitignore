@@ -16,3 +16,9 @@ venv/
 .vscode/
 .idea/
 *.swp
+
+# Other assignments / private notes
+ProjectAPython/
+ProjectAFSharp/
+*.pdf
+solutions*
