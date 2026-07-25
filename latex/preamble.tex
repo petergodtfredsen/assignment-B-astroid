@@ -1,0 +1,36 @@
+% =====================================================================
+% preamble.tex --- tilføjes til main.tex's eksisterende package-liste.
+% Indeholder kun det der mangler: brede margener, theorem-miljøer og
+% nogle få matematik-genveje som theorems.tex bruger.
+% =====================================================================
+
+% --- Brede margener ------------------------------------------------
+\usepackage{geometry}
+\geometry{a4paper, top=3.0cm, bottom=3.0cm, left=3.5cm, right=3.5cm}
+
+% --- Linjeafstand og afsnit ----------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% --- Theorem-miljøer ------------------------------------------------
+\usepackage{amsthm}
+\newtheorem{thm}{Sætning}
+\newtheorem{defn}[thm]{Definition}
+
+% --- Krydshenvisninger ----------------------------------------------
+\usepackage[noabbrev,danish]{cleveref}
+\Crefname{thm}{Sætning}{Sætninger}
+\crefname{thm}{sætning}{sætninger}
+\Crefname{defn}{Definition}{Definitioner}
+\crefname{defn}{definition}{definitioner}
+
+% --- Matematik-genveje brugt i theorems.tex ------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{^\mathsf{T}}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spn}{span}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+
+% --- Lille badge til bog-/forelæsningsreferencer -------------------
+\newcommand{\bookref}[1]{\normalfont\textit{[#1]}}

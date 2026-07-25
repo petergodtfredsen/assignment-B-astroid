@@ -1,0 +1,112 @@
+% =====================================================================
+% theorems.tex --- indlæses via \input{theorems} fra main.tex
+% Indeholder en sektion med alle sætninger anvendt i Opgave 1--3.
+% =====================================================================
+\section*{Anvendte sætninger}
+
+% --- Opgave 1 ------------------------------------------------------
+\begin{defn}[Kerne \bookref{F6, Definition (Nulrum)}]\label{thm:ker}
+Lad $T:\R^n\to\R^m$ være givet ved $T(\vec{x}) = A\vec{x}$. Kernen (eller nulrummet) af $T$ er
+\[
+   \ker T \;=\; \{\,\vec{x}\in\R^n \;\mid\; A\vec{x}=\vec{0}\,\}.
+\]
+En basis bestemmes ved at Gauss-eliminere $A$ til reduceret echelonform: hver fri variabel giver én basisvektor.
+\end{defn}
+
+\begin{thm}[Basis for billedrum \bookref{F6, Theorem 3.13}]\label{thm:ran}
+Lad $A$ være en $m\times n$ matrix. Billedrummet $\ran T = \operatorname{col}(A)$ har en basis bestående af de oprindelige søjler i $A$ svarende til de pivotsøjler, som har en pivot $1$-tal i den reducerede echelonform. Desuden gælder $\dim\operatorname{col}(A) = \operatorname{rank}(A)$.
+\end{thm}
+
+\begin{thm}[Dimensionssætningen \bookref{F6, Sætning ?.?}]\label{thm:rk-nullity}
+For enhver lineær transformation $T:\R^n\to\R^m$ gælder
+\[
+   \dim\ker T \;+\; \dim\ran T \;=\; n.
+\]
+\end{thm}
+
+\begin{thm}[Blokmatrixmultiplikation \bookref{F3, \S 2.1.5}]\label{thm:blockmult}
+Hvis blokdimensionerne passer sammen, kan to blokmatricer multipliceres som om blokkene var skalarer. Specielt
+\[
+\begin{pmatrix}A_{11} & A_{12}\\ A_{21} & A_{22}\end{pmatrix}\!
+\begin{pmatrix}B_{11} & B_{12}\\ B_{21} & B_{22}\end{pmatrix}
+\;=\;
+\begin{pmatrix}A_{11}B_{11}+A_{12}B_{21} & A_{11}B_{12}+A_{12}B_{22}\\ A_{21}B_{11}+A_{22}B_{21} & A_{21}B_{12}+A_{22}B_{22}\end{pmatrix}.
+\]
+\end{thm}
+
+\begin{defn}[Invers matrix \bookref{F3, Definition 2.7}]\label{thm:inv}
+En $n\times n$ matrix $A$ kaldes invertibel, hvis der findes en $n\times n$ matrix $X$ med $XA = AX = I_n$. Matricen $X$ er entydig og betegnes $A^{-1}$.
+\end{defn}
+
+\begin{thm}[Invertibilitet og rang \bookref{F3, Theorem 2.5/2.6}]\label{thm:invrank}
+En $n\times n$ matrix $A$ er invertibel hvis og kun hvis $\operatorname{rank}(A)=n$.
+\end{thm}
+
+% --- Opgave 2 ------------------------------------------------------
+\begin{defn}[Underrum \bookref{F5, Definition 3.2}]\label{thm:subspace}
+En delmængde $\mathcal{U}\subseteq\R^n$ er et underrum hvis $\vec{0}\in\mathcal{U}$, og hvis $\mathcal{U}$ er lukket under vektoraddition og skalarmultiplikation.
+\end{defn}
+
+\begin{defn}[Span \bookref{F5, Definition 3.3 + Theorem 3.2}]\label{thm:span}
+For $\vec{v}_1,\dots,\vec{v}_k\in\R^n$ er $\spn\{\vec{v}_1,\dots,\vec{v}_k\}$ mængden af alle linearkombinationer $\alpha_1\vec{v}_1+\dots+\alpha_k\vec{v}_k$. Denne mængde er et underrum af $\R^n$.
+\end{defn}
+
+\begin{thm}[Entydighed af koordinater \bookref{F6, Definition 3.7 og Theorem 3.8}]\label{thm:coord-unique}
+Lad $\mathcal{B}=\{\vec{b}_1,\dots,\vec{b}_k\}$ være en (ordnet) basis for et underrum $\mathcal{U}\subseteq\R^n$. Til hver $\vec{v}\in\mathcal{U}$ findes entydigt bestemte tal $\alpha_1,\dots,\alpha_k\in\R$ så $\vec{v} = \alpha_1\vec{b}_1+\dots+\alpha_k\vec{b}_k$. Koordinatvektoren er $[\vec{v}]_{\mathcal{B}} = (\alpha_1,\dots,\alpha_k)\T$.
+\end{thm}
+
+\begin{defn}[Basisskift matricen \bookref{F6, \S 3.2.5}]\label{thm:P-def}
+Lad $\mathcal{B}=\{\vec{b}_1,\dots,\vec{b}_k\}$ og $\mathcal{C}=\{\vec{c}_1,\dots,\vec{c}_k\}$ være to (ordnede) baser for samme underrum $\mathcal{U}\subseteq\R^n$. Basisskiftmatricen fra $\mathcal{C}$ til $\mathcal{B}$ er
+\[
+   P_{\mathcal{B}\leftarrow\mathcal{C}} \;=\; \bigl(\,[\vec{c}_1]_{\mathcal{B}} \;\big|\; \cdots \;\big|\; [\vec{c}_k]_{\mathcal{B}}\,\bigr),
+\]
+og den opfylder $[\vec{v}]_{\mathcal{B}} = P_{\mathcal{B}\leftarrow\mathcal{C}}\,[\vec{v}]_{\mathcal{C}}$ for alle $\vec{v}\in\mathcal{U}$.
+\end{defn}
+
+\begin{thm}[Den inverse basisskift \bookref{F6, \S 3.2.5}]\label{thm:P-inv}
+Basisskiftmatricen er invertibel, og
+\[
+   \bigl(P_{\mathcal{B}\leftarrow\mathcal{C}}\bigr)^{-1} \;=\; P_{\mathcal{C}\leftarrow\mathcal{B}}.
+\]
+\end{thm}
+
+\begin{thm}[Koordinater bevarer lineær (u)afhængighed \bookref{F5/F6, Sætning ?.?}]\label{thm:coord-LD}
+Lad $\mathcal{B}$ være en basis for $\mathcal{U}\subseteq\R^n$. Vektorerne $\vec{v}_1,\dots,\vec{v}_m\in\mathcal{U}$ er lineært (u)afhængige hvis og kun hvis deres koordinatvektorer $[\vec{v}_1]_{\mathcal{B}},\dots,[\vec{v}_m]_{\mathcal{B}}\in\R^k$ er det.
+\end{thm}
+
+\begin{thm}[Determinant og lineær afhængighed \bookref{Sætning ?.?}]\label{thm:det-LD}
+Lad $\vec{v}_1,\dots,\vec{v}_n\in\R^n$. Vektorerne er lineært afhængige hvis og kun hvis
+$\det[\,\vec{v}_1\mid\cdots\mid\vec{v}_n\,] = 0$.
+\end{thm}
+
+\begin{thm}[Snit af underrum \bookref{Sætning ?.?}]\label{thm:intersection}
+Hvis $\mathcal{U},\mathcal{V}\subseteq\R^n$ er underrum, så er $\mathcal{U}\cap\mathcal{V}$ et underrum af $\R^n$.
+\end{thm}
+
+% --- Opgave 3 ------------------------------------------------------
+\begin{thm}[Matrix for lineær transformation \bookref{F6, Theorem 3.18}]\label{thm:lin-mat}
+Til enhver lineær transformation $T:\R^n\to\R^m$ findes netop én $m\times n$ matrix $A$ så $T(\vec{x}) = A\vec{x}$ for alle $\vec{x}\in\R^n$. Søjlerne i $A$ er givet ved
+\[
+   A = \bigl(\,T(\vec{e}_1)\;\big|\;\cdots\;\big|\;T(\vec{e}_n)\,\bigr),
+\]
+hvor $\vec{e}_i$ er den $i$-te standardbasisvektor.
+\end{thm}
+
+\begin{thm}[2D rotationsmatrix \bookref{F6, Eksempel (Rotation i planen)}]\label{thm:rotmat}
+Rotation $\theta$ grader mod uret omkring origo i $\R^2$ er en lineær transformation med matrix
+\[
+   R(\theta) \;=\; \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \phantom{-}\cos\theta \end{pmatrix}.
+\]
+\end{thm}
+
+\begin{thm}[Komposition svarer til matrixprodukt \bookref{F2, Sætning ?.?}]\label{thm:compose}
+Lad $S,T:\R^n\to\R^n$ være lineære transformationer med matricer $M_S$ og $M_T$. Da er $S\circ T$ lineær med matrix $M_S\,M_T$.
+\end{thm}
+
+\begin{thm}[Associativitet \bookref{F2, Sætning ?.?}]\label{thm:assoc}
+For matricer med passende dimensioner gælder $(AB)C = A(BC)$.
+\end{thm}
+
+\begin{thm}[Vinkeladdition for rotationer \bookref{Sætning ?.?}]\label{thm:angle-add}
+For alle $\theta_1,\theta_2\in\R$ gælder $R(\theta_1)R(\theta_2) = R(\theta_1+\theta_2)$, og dermed $R(\theta)^n = R(n\theta)$ for alle $n\in\mathbb{Z}_{\geq 0}$.
+\end{thm}
